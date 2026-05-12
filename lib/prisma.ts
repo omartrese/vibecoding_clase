@@ -1,4 +1,7 @@
 import { PrismaClient } from "@prisma/client";
+// If you still see type errors, you can try:
+// import { PrismaClient } from ".prisma/client";
+
 import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
 import dotenv from "dotenv";
