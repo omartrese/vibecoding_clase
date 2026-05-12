@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: "Experience the next dimension of AI-generated reality.",
 };
 
+import Header from "@/components/Header";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -30,6 +32,7 @@ export default function RootLayout({
       className={`${syne.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#020617] text-slate-200 font-outfit">
+        <Header />
         {children}
       </body>
     </html>
