@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+model Profile {
+  id         String   @id @db.Uuid
+  updatedAt  DateTime? @map("updated_at") @db.Timestamptz(6)
+  username   String?  @unique
+  fullName   String?  @map("full_name")
+  avatarUrl  String?  @map("avatar_url")
+  website    String?
+  tasks      Task[]
+
+  @@map("profiles")
+}
+
+model Task {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  title       String
+  description String?
+  isCompleted Boolean  @default(false) @map("is_completed")
+  userId      String   @map("user_id") @db.Uuid
+  user        Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("tasks")
+}
